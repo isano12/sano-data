@@ -5,173 +5,136 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#176447">
-  <meta name="description" content="DocuSafe secure customer and work document archive.">
-  <title>DocuSafe | Secure Document Archive</title>
+  <meta name="description" content="DocuSafe private customer and document archive">
+  <title>DocuSafe | Secure Archive</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header class="header">
-    <a href="#" class="brand" id="homeLink">
-      <span class="brand-icon">D</span>
-      <span>DocuSafe</span>
-    </a>
-    <span class="header-label">SECURE DOCUMENT STORAGE</span>
-  </header>
+<header class="header">
+  <a href="#" class="brand" id="homeLink">
+    <span class="brand-icon">D</span>
+    <span>DocuSafe</span>
+  </a>
+  <span class="header-label">PRIVATE WORK ARCHIVE</span>
+</header>
 
-  <main class="container">
+<main class="container">
 
-    <!-- HOME PAGE -->
-    <section id="homeSection" class="home-section">
-      <div class="welcome">
-        <span class="eyebrow">DOCUSAFE PRIVATE ARCHIVE</span>
-        <h1>Your work.<br>
-          <span>Safely stored.</span>
-        </h1>
-        <p>
-          A secure place to keep customer information
-          and important work documents organized.
-        </p>
-        <button type="button" id="openLoginButton">
-          Administrator Login
-        </button>
-      </div>
+  <!-- HOME PAGE -->
+  <section id="homeSection" class="page-section">
+    <div class="home-content">
+      <span class="eyebrow">DOCUSAFE PRIVATE ARCHIVE</span>
+      <h1>Your work.<br><span>Safely stored.</span></h1>
+      <p>Securely organize customer records and work documents in one private place.</p>
+      <button type="button" id="openLoginButton">
+        Administrator Login
+      </button>
+    </div>
+  </section>
 
-      <div class="home-features">
-        <div class="feature-card">
-          <span class="stat-icon">👥</span>
-          <h3>Customer Records</h3>
-          <p>Keep customer information organized.</p>
-        </div>
-        <div class="feature-card">
-          <span class="stat-icon">📁</span>
-          <h3>Document Archive</h3>
-          <p>Store and find your work documents.</p>
-        </div>
-        <div class="feature-card">
-          <span class="stat-icon">🔒</span>
-          <h3>Private Storage</h3>
-          <p>Access your archive through administrator login.</p>
-        </div>
-      </div>
-    </section>
+  <!-- LOGIN PAGE -->
+  <section id="loginSection" class="page-section hidden">
+    <div class="login-card">
+      <div class="card-icon">D</div>
+      <span class="eyebrow">PRIVATE ACCESS</span>
+      <h2>Administrator Login</h2>
+      <p>Sign in to access your document archive.</p>
 
-    <!-- LOGIN -->
-    <section id="loginSection" class="login-section hidden">
-      <div class="welcome">
-        <span class="eyebrow">ADMINISTRATOR ACCESS</span>
-        <h1>Welcome to<br>
-          <span>DocuSafe.</span>
-        </h1>
-        <p>Sign in to access your private document archive.</p>
-      </div>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="username" required>
 
-      <div class="login-card">
-        <div class="card-icon">↗</div>
-        <h2>Administrator sign in</h2>
-        <p>Access your private workspace.</p>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
 
-        <form id="loginForm">
-          <label for="email">Email address</label>
-          <input type="email" id="email"
-            placeholder="admin@example.com"
-            autocomplete="username" required>
+        <button type="submit" id="loginButton">Sign in</button>
+        <p id="message" class="message" aria-live="polite"></p>
+      </form>
 
-          <label for="password">Password</label>
-          <input type="password" id="password"
-            placeholder="Enter your password"
-            autocomplete="current-password" required>
-
-          <button type="submit" id="loginButton">
-            Sign in to DocuSafe
-          </button>
-
-          <p id="message" class="message" aria-live="polite"></p>
-        </form>
-
-        <div class="security-note">
-          🔒 Private administrator access.
-        </div>
-      </div>
-
-      <button type="button" id="backHomeButton"
-        class="secondary-button">
+      <button type="button" id="backHomeButton" class="secondary-button">
         Back to Home
       </button>
-    </section>
+    </div>
+  </section>
 
-    <!-- ADMIN DASHBOARD -->
-    <section id="dashboardSection" class="hidden">
+  <!-- ADMIN DASHBOARD -->
+  <section id="dashboardSection" class="hidden">
 
-      <div class="dashboard-heading">
-        <div>
-          <span class="eyebrow">ADMINISTRATOR WORKSPACE</span>
-          <h1>DocuSafe Archive</h1>
-          <p>Manage customers and work documents.</p>
-          <p class="admin-email" id="adminEmail"></p>
-        </div>
-
-        <button id="logoutButton" class="secondary-button">
-          Sign out
-        </button>
+    <div class="dashboard-heading">
+      <div>
+        <span class="eyebrow">ADMINISTRATOR WORKSPACE</span>
+        <h1>My Work Archive</h1>
+        <p id="adminEmail" class="admin-email"></p>
       </div>
+      <button type="button" id="logoutButton" class="secondary-button">
+        Sign out
+      </button>
+    </div>
 
-      <!-- STATISTICS -->
+    <!-- DASHBOARD NAVIGATION -->
+    <nav class="workspace-nav">
+      <button type="button" class="nav-button active" data-page="overviewPage">Overview</button>
+      <button type="button" class="nav-button" data-page="customersPage">Customers</button>
+      <button type="button" class="nav-button" data-page="documentsPage">Documents</button>
+    </nav>
+
+    <!-- OVERVIEW -->
+    <section id="overviewPage" class="workspace-page">
+      <h2>Overview</h2>
+      <p class="section-description">Summary of your saved work.</p>
+
       <div class="stats-grid">
         <div class="stat-card">
-          <span class="stat-icon">👥</span>
+          <span>👥</span>
           <p>Total Customers</p>
           <h2 id="totalCustomers">0</h2>
         </div>
-
         <div class="stat-card">
-          <span class="stat-icon">📁</span>
+          <span>📁</span>
           <p>Total Documents</p>
           <h2 id="totalDocuments">0</h2>
         </div>
-
         <div class="stat-card">
-          <span class="stat-icon">⏳</span>
+          <span>⏳</span>
           <p>Pending</p>
           <h2 id="pendingCustomers">0</h2>
         </div>
-      </div>
-
-      <!-- CUSTOMER FORM -->
-      <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <span class="eyebrow">CUSTOMER RECORDS</span>
-            <h2 id="formTitle">Add New Customer</h2>
-            <p>Save the customer's information.</p>
-          </div>
+        <div class="stat-card">
+          <span>✓</span>
+          <p>Completed</p>
+          <h2 id="completedCustomers">0</h2>
         </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section id="customersPage" class="workspace-page hidden">
+      <div class="panel">
+        <span class="eyebrow">CUSTOMER RECORDS</span>
+        <h2 id="formTitle">Add New Customer</h2>
+        <p class="section-description">Save the customer's information and the service provided.</p>
 
         <form id="customerForm">
           <div class="form-grid">
-
             <div class="field">
-              <label for="customerName">Full name *</label>
-              <input id="customerName" type="text"
-                placeholder="Customer full name" required>
+              <label for="customerName">Customer full name *</label>
+              <input id="customerName" type="text" required>
             </div>
 
             <div class="field">
               <label for="customerPhone">Phone number</label>
-              <input id="customerPhone" type="tel"
-                placeholder="+250 7XX XXX XXX">
+              <input id="customerPhone" type="tel">
             </div>
 
             <div class="field">
               <label for="customerEmail">Email address</label>
-              <input id="customerEmail" type="email"
-                placeholder="customer@example.com">
+              <input id="customerEmail" type="email">
             </div>
 
             <div class="field">
-              <label for="customerService">Service *</label>
-              <input id="customerService" type="text"
-                placeholder="Service requested" required>
+              <label for="customerService">Work done / Service *</label>
+              <input id="customerService" type="text" required>
             </div>
 
             <div class="field">
@@ -181,40 +144,27 @@
                 <option value="completed">Completed</option>
               </select>
             </div>
-
           </div>
 
           <div class="form-actions">
-            <button type="submit" id="saveCustomerButton">
-              Save Customer
-            </button>
-            <button type="button" id="cancelEditButton"
-              class="secondary-button hidden">
-              Cancel Edit
-            </button>
+            <button type="submit" id="saveCustomerButton">Save Customer</button>
+            <button type="button" id="cancelEditButton" class="secondary-button hidden">Cancel Edit</button>
           </div>
-
-          <p id="customerMessage" class="message"
-            aria-live="polite"></p>
+          <p id="customerMessage" class="message" aria-live="polite"></p>
         </form>
       </div>
 
-      <!-- CUSTOMER LIST -->
       <div class="panel">
         <div class="list-heading">
           <div>
-            <h2>All Customers</h2>
-            <p>Manage your customer records.</p>
+            <h2>Customer List</h2>
+            <p class="section-description">Your saved customers.</p>
           </div>
-          <button id="refreshButton" class="secondary-button">
-            ↻ Refresh
-          </button>
+          <button type="button" id="refreshButton" class="secondary-button">Refresh</button>
         </div>
 
         <div class="search-row">
-          <input id="searchInput" type="search"
-            placeholder="Search customers...">
-
+          <input id="searchInput" type="search" placeholder="Search customers...">
           <select id="statusFilter">
             <option value="all">All statuses</option>
             <option value="pending">Pending</option>
@@ -222,30 +172,21 @@
           </select>
         </div>
 
-        <div id="loadingMessage" class="empty-state hidden">
-          Loading customers...
-        </div>
-
+        <div id="loadingMessage" class="empty-state hidden">Loading...</div>
         <div id="customerList" class="customer-list"></div>
-
-        <div id="emptyMessage" class="empty-state hidden">
-          No customers found.
-        </div>
+        <div id="emptyMessage" class="empty-state hidden">No customers found.</div>
       </div>
+    </section>
 
-      <!-- DOCUMENT UPLOAD -->
+    <!-- DOCUMENTS -->
+    <section id="documentsPage" class="workspace-page hidden">
       <div class="panel">
-        <div class="panel-heading">
-          <div>
-            <span class="eyebrow">WORK DOCUMENT STORAGE</span>
-            <h2>Save Work Document</h2>
-            <p>Keep the document and details of the work you completed.</p>
-          </div>
-        </div>
+        <span class="eyebrow">DOCUMENT STORAGE</span>
+        <h2>Save Work Document</h2>
+        <p class="section-description">Save the customer's document and work details.</p>
 
         <form id="documentForm">
           <div class="form-grid">
-
             <div class="field">
               <label for="documentCustomer">Customer *</label>
               <select id="documentCustomer" required>
@@ -254,87 +195,64 @@
             </div>
 
             <div class="field">
-              <label for="workDone">Work Done *</label>
-              <input id="workDone" type="text"
-                placeholder="What did you do for the customer?"
-                required>
+              <label for="workDone">Work done *</label>
+              <input id="workDone" type="text" required placeholder="What did you do?">
             </div>
 
             <div class="field">
-              <label for="documentName">Document Name *</label>
-              <input id="documentName" type="text"
-                placeholder="e.g. Passport Application"
-                required>
+              <label for="documentName">Document name *</label>
+              <input id="documentName" type="text" required placeholder="Name of document">
             </div>
 
             <div class="field">
-              <label for="workDate">Date Work Was Done *</label>
+              <label for="workDate">Date work was done *</label>
               <input id="workDate" type="date" required>
             </div>
 
             <div class="field">
-              <label for="documentFile">Choose Work Document *</label>
+              <label for="documentFile">Choose document *</label>
               <input id="documentFile" type="file"
-                accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
-                required>
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
             </div>
-
           </div>
 
           <p class="security-note">
-            Date Saved will be recorded automatically when the document is saved.
+            The date and time saved will be recorded automatically.
           </p>
 
-          <div class="form-actions">
-            <button type="submit" id="saveDocumentButton">
-              Save Document
-            </button>
-          </div>
-
-          <p id="documentMessage" class="message"
-            aria-live="polite"></p>
+          <button type="submit" id="saveDocumentButton">Save Document</button>
+          <p id="documentMessage" class="message" aria-live="polite"></p>
         </form>
       </div>
 
-      <!-- DOCUMENT ARCHIVE -->
       <div class="panel">
         <div class="list-heading">
           <div>
-            <span class="eyebrow">YOUR WORK ARCHIVE</span>
             <h2>Document Archive</h2>
-            <p>Find documents saved for your customers.</p>
+            <p class="section-description">Search your saved work documents.</p>
           </div>
-
-          <button type="button" id="refreshDocumentsButton"
-            class="secondary-button">
-            ↻ Refresh
-          </button>
+          <button type="button" id="refreshDocumentsButton" class="secondary-button">Refresh</button>
         </div>
 
         <input id="documentSearchInput" type="search"
-          placeholder="Search by customer, work or document name...">
+          placeholder="Search customer, work or document name...">
 
-        <div id="documentLoadingMessage" class="empty-state hidden">
-          Loading documents...
-        </div>
-
+        <div id="documentLoadingMessage" class="empty-state hidden">Loading documents...</div>
         <div id="documentList" class="customer-list"></div>
-
-        <div id="documentEmptyMessage" class="empty-state hidden">
-          No documents saved yet.
-        </div>
+        <div id="documentEmptyMessage" class="empty-state hidden">No documents saved yet.</div>
       </div>
-
     </section>
 
-    <footer>
-      <p>© 2026 DocuSafe. All rights reserved.</p>
-      <p>Secure Customer & Work Document Archive</p>
-    </footer>
+  </section>
 
-  </main>
+  <footer>
+    <p>© 2026 DocuSafe. All rights reserved.</p>
+    <p>Private Customer & Work Document Archive</p>
+  </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
 </body>
 </html>
