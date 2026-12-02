@@ -1,106 +1,75 @@
+
 <!DOCTYPE html>
-<html lang="rw">
+<html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DocuSafe – Professional</title>
-<style>
-:root{--navy:#176447;--blue:#198754;--bg:#f6fbf8;--ink:#172b3e;--muted:#68798b;--line:#e3eaf1;--white:#fff;--green:#16845b;--amber:#a56808;--red:#b63d3d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--navy);color:white;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:.3px;font-size:18px}.sub{color:#d6e6f4;font-size:12px;margin-top:3px}
-.wrap{max-width:1180px;margin:22px auto;padding:0 16px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-h1{font-size:25px;margin:0 0 4px}h2{font-size:18px;margin:0 0 14px}p{color:var(--muted);margin:0}
-button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:650;cursor:pointer}
-button.secondary{background:#e8f5ed;color:var(--navy)}button.danger{background:#fff0f0;color:var(--red)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px #183b5b08}
-.metric{font-size:26px;font-weight:800;margin-top:8px}.muted{font-size:12px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.panel{margin-bottom:16px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{background:#e8f5ed;color:var(--navy)}.tab.active{background:var(--navy);color:white}
-input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d5dfe9;border-radius:8px;background:white;color:var(--ink);font:inherit}
-label{font-size:13px;font-weight:650;display:block;margin:0 0 6px}.field{margin-bottom:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:650}
-.badge{display:inline-block;padding:4px 8px;border-radius:30px;background:#edf2f7;font-size:11px;font-weight:700}.done{background:#e7f6ef;color:var(--green)}.pending{background:#fff4df;color:var(--amber)}.working{background:#eaf2fc;color:var(--blue)}
-.actions{display:flex;gap:6px;flex-wrap:wrap}.empty{text-align:center;padding:24px;color:var(--muted)}
-.hidden{display:none!important}.note{font-size:12px;color:var(--muted);line-height:1.5}
-.searchrow{display:flex;gap:8px;margin-bottom:12px}.searchrow input{flex:1}
-#login{max-width:420px;margin:7vh auto;padding:25px}.filelist{font-size:12px;color:var(--muted);margin-top:5px}
-@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}}
-@media(max-width:480px){.formgrid{grid-template-columns:1fr}.wrap{padding:0 10px}.cards{gap:8px}.card{padding:12px}.metric{font-size:22px}table{font-size:12px}th,td{padding:8px 5px}}
-</style></head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176447">
+  <meta name="description" content="DocuSafe - Professional customer and document management.">
+  <title>DocuSafe | Professional Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-<header><div><div class="brand">▣ DOCUSAFE</div><div class="sub">Professional · Customer & Document Manager</div></div><div class="actions"><span class="sub">RWF · Admin workspace</span><button class="secondary" id="logout" onclick="logout()" style="display:none">Sohoka</button></div></header>
-<section id="login" class="panel">
-<h2>Injira muri DocuSafe</h2><p style="margin-bottom:16px">Iyi ni prototype yo kugerageza imikorere, si konti y'umutekano nyawo.</p>
-<div class="field"><label>Email</label><input id="email" type="email" placeholder="admin@example.com"></div>
-<div class="field"><label>Password yo kugerageza</label><input id="password" type="password" placeholder="Andika password iyo ari yo yose"></div>
-<button style="width:100%" onclick="login()">Injira muri demo</button>
-<p class="note" style="margin-top:12px">Ntukoreshe password yawe nyayo. Kwinjira hano ni demo gusa; ntibirahuzwa na serivisi yemewe ya authentication.</p>
-</section>
-<main id="app" class="wrap hidden">
-<div class="top"><div><h1>Dashboard</h1><p>Reba uko ibikorwa byawe bihagaze uyu munsi.</p></div><button onclick="showForm()">+ Ongeramo umukiriya</button></div>
-<div class="cards">
-<div class="card"><div class="muted">Abakiriya bose</div><div class="metric" id="mCustomers">0</div></div>
-<div class="card"><div class="muted">Serivisi zitarangiye</div><div class="metric" id="mPending">0</div></div>
-<div class="card"><div class="muted">Zakiriwe uyu munsi</div><div class="metric" id="mToday">0</div></div>
-<div class="card"><div class="muted">Amafaranga yishyuwe</div><div class="metric" id="mPaid">0</div><div class="muted">RWF · yose hamwe</div></div>
-</div>
-<div class="tabs"><button class="tab active" onclick="tab('customers',this)">Abakiriya</button><button class="tab" onclick="tab('reports',this)">Raporo</button></div>
-<div id="customers">
-<div class="layout">
-<div class="panel">
-<h2>Abakiriya n'inyandiko zabo</h2>
-<div class="searchrow"><input id="search" placeholder="Shakisha izina, telefone cyangwa nimero ya dosiye..." oninput="render()"><input id="dateFilter" type="date" style="max-width:155px" onchange="render()"></div>
-<div style="overflow:auto"><table><thead><tr><th>Umukiriya</th><th>Serivisi</th><th>Itariki yakiriwe</th><th>Imiterere</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
-<div id="empty" class="empty">Nta mukiriya urabikwa. Kanda “Ongeramo umukiriya”.</div>
-</div>
-<div class="panel" id="formPanel">
-<h2 id="formTitle">Ongeramo umukiriya mushya</h2>
-<form id="customerForm" onsubmit="saveCustomer(event)">
-<input type="hidden" id="editId">
-<div class="field"><label>Amazina *</label><input id="name" required></div>
-<div class="formgrid">
-<div class="field"><label>Telefone</label><input id="phone" placeholder="07..."></div>
-<div class="field"><label>Serivisi *</label><input id="service" required placeholder="Urugero: Icyemezo cy'amavuko"></div>
-</div>
-<div class="formgrid">
-<div class="field"><label>Nimero ya dosiye ya Irembo</label><input id="caseNo"></div>
-<div class="field"><label>Itariki yakiriweho</label><input id="received" type="date" required></div>
-</div>
-<div class="formgrid">
-<div class="field"><label>Amafaranga yishyuwe (RWF)</label><input id="paid" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label>Amafaranga yose asabwa (RWF)</label><input id="total" type="number" min="0" step="1" value="0"></div>
-</div>
-<div class="field"><label>Imiterere ya serivisi</label><select id="status"><option>Ntiratangira</option><option>Irimo gukorwa</option><option>Yarangiye</option></select></div>
-<div class="field"><label>Documents (PDF, JPG, PNG)</label><input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png"><div class="filelist" id="existingFiles"></div></div>
-<div class="field"><label>Icyitonderwa</label><textarea id="notes" rows="2"></textarea></div>
-<div class="actions"><button type="submit">Bika umukiriya</button><button class="secondary" type="button" onclick="resetForm()">Siba ibyo wanditse</button></div>
-</form>
-</div>
-</div></div>
-<div id="reports" class="panel hidden"><h2>Raporo y'ibikorwa</h2><div class="cards"><div class="card"><div class="muted">Abakiriya bose</div><div class="metric" id="rCustomers">0</div></div><div class="card"><div class="muted">Serivisi zarangiye</div><div class="metric" id="rDone">0</div></div><div class="card"><div class="muted">Serivisi zitarangiye</div><div class="metric" id="rOpen">0</div></div><div class="card"><div class="muted">Amafaranga asigaye</div><div class="metric" id="rBalance">0</div><div class="muted">RWF</div></div></div><p class="note">Raporo zibarwa hashingiwe ku makuru winjije muri iyi browser.</p><button onclick="exportCSV()">Manura raporo (CSV)</button></div>
-<p class="note">Icyitonderwa cy'ingenzi: iyi ni prototype ibika amakuru muri browser yawe gusa. Ntishyiremo amakuru nyayo cyangwa documents z'ibanga kugeza twashyizemo login nyayo, cloud storage, encryption, access controls na backup byageragejwe.</p>
-</main>
-<script>
-let customers=JSON.parse(localStorage.getItem('docusafe_demo_customers')||'[]');
-const money=n=>Number(n||0).toLocaleString('en-US');
-const today=()=>new Date().toISOString().slice(0,10);
-function login(){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('logout').style.display='inline-block';render()}
-function logout(){document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('logout').style.display='none'}
-function persist(){localStorage.setItem('docusafe_demo_customers',JSON.stringify(customers));render()}
-function tab(which,btn){document.getElementById('customers').classList.toggle('hidden',which!=='customers');document.getElementById('reports').classList.toggle('hidden',which!=='reports');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render()}
-function showForm(){resetForm();document.getElementById('formPanel').scrollIntoView({behavior:'smooth'})}
-function resetForm(){document.getElementById('customerForm').reset();document.getElementById('editId').value='';document.getElementById('received').value=today();document.getElementById('paid').value=0;document.getElementById('total').value=0;document.getElementById('formTitle').textContent='Ongeramo umukiriya mushya';document.getElementById('existingFiles').textContent=''}
-function saveCustomer(e){e.preventDefault();let id=document.getElementById('editId').value;let old=customers.find(c=>c.id===id);let files=[...(old?.files||[])];for(const f of document.getElementById('files').files){files.push({name:f.name,size:f.size,type:f.type})}
-let item={id:id||String(Date.now()),name:v('name'),phone:v('phone'),service:v('service'),caseNo:v('caseNo'),received:v('received'),paid:Number(v('paid')||0),total:Number(v('total')||0),status:v('status'),notes:v('notes'),files,updated:new Date().toISOString(),created:old?.created||new Date().toISOString()};
-if(old)customers=customers.map(c=>c.id===id?item:c);else customers.unshift(item);persist();resetForm();alert('Amakuru yabitswe muri demo.');}
-function v(id){return document.getElementById(id).value}
-function editCustomer(id){let c=customers.find(x=>x.id===id);if(!c)return;for(let k of ['name','phone','service','caseNo','received','paid','total','status','notes'])document.getElementById(k).value=c[k]??'';document.getElementById('editId').value=id;document.getElementById('formTitle').textContent='Hindura amakuru y’umukiriya';document.getElementById('existingFiles').textContent='Amadosiye yanditswe: '+(c.files||[]).map(f=>f.name).join(', ');document.getElementById('formPanel').scrollIntoView({behavior:'smooth'})}
-function delCustomer(id){if(confirm('Urashaka gusiba uyu mukiriya muri demo?')){customers=customers.filter(c=>c.id!==id);persist()}}
-function render(){let q=(v('search')||'').toLowerCase(),d=v('dateFilter');let list=customers.filter(c=>(!q||[c.name,c.phone,c.caseNo,c.service].join(' ').toLowerCase().includes(q))&&(!d||c.received===d));document.getElementById('rows').innerHTML=list.map(c=>`<tr><td><b>${esc(c.name)}</b><br><span class="muted">${esc(c.phone||'')}</span><br><span class="muted">Dosiye: ${esc(c.caseNo||'—')}</span></td><td>${esc(c.service)}</td><td>${esc(c.received)}</td><td><span class="badge ${c.status==='Yarangiye'?'done':c.status==='Irimo gukorwa'?'working':'pending'}">${esc(c.status)}</span></td><td><div class="actions"><button class="secondary" onclick="editCustomer('${c.id}')">Hindura</button><button class="danger" onclick="delCustomer('${c.id}')">Siba</button></div></td></tr>`).join('');document.getElementById('empty').style.display=list.length?'none':'block';
-let pending=customers.filter(c=>c.status!=='Yarangiye').length,paid=customers.reduce((s,c)=>s+c.paid,0),todayCount=customers.filter(c=>c.received===today()).length,balance=customers.reduce((s,c)=>s+Math.max(0,c.total-c.paid),0);
-for(let [id,val] of Object.entries({mCustomers:customers.length,mPending:pending,mToday:todayCount,mPaid:money(paid),rCustomers:customers.length,rDone:customers.filter(c=>c.status==='Yarangiye').length,rOpen:pending,rBalance:money(balance)}))document.getElementById(id).textContent=val}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function exportCSV(){let header=['Amazina','Telefone','Serivisi','Nimero ya dosiye','Itariki yakiriwe','Amafaranga yishyuwe','Amafaranga yose','Imiterere'];let lines=[header,...customers.map(c=>[c.name,c.phone,c.service,c.caseNo,c.received,c.paid,c.total,c.status])].map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(','));let blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='docusafe-raporo.csv';a.click();URL.revokeObjectURL(a.href)}
-resetForm();
-</script></body></html>
+
+  <header class="header">
+    <a href="#" class="brand">
+      <span class="brand-icon">D</span>
+      <span>DocuSafe</span>
+    </a>
+    <span class="header-label">SECURE WORKSPACE</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <span class="eyebrow">WELCOME TO DOCUSAFE</span>
+      <h1>Manage your work.<br><span>Secure your documents.</span></h1>
+      <p>Your professional workspace for customer records,
+        documents and business operations.</p>
+    </section>
+
+    <section class="login-card">
+      <div class="card-icon">↗</div>
+      <h2>Administrator sign in</h2>
+      <p>Access your private workspace.</p>
+
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="admin@example.com"
+          autocomplete="username"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" id="loginButton">
+          Sign in to DocuSafe
+        </button>
+
+        <p id="message" class="message" aria-live="polite"></p>
+      </form>
+
+      <div class="security-note">
+        <span>🔒</span>
+        Your workspace is designed with security in mind.
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 DocuSafe. All rights reserved.</p>
+      <p>Professional Customer & Document Management</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
