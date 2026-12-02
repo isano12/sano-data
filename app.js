@@ -12,7 +12,7 @@ const SUPABASE_URL =
   "https://vrzokbxujxloyrycjvyh.supabase.co";
 
 // SIGAZA PUBLISHABLE KEY YAWE YA MBERE KURI UYU MURONGO
-const SUPABASE_PUBLISHABLE_KEY = "SHYIRAMO_PUBLISHABLE_KEY_YAWE";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XIY0vc-HpaHhjUnM4zSRGA_Z_skq1Eq";
 
 const BUCKET = "docusafe-documents";
 
