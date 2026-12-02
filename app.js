@@ -1,6 +1,5 @@
 
 "use strict";
-
 /* =========================================
    DOCUSAFE PROFESSIONAL 2.2
    Supabase Authentication & Error Detection
