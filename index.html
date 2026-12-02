@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#176447">
-  <meta name="description" content="DocuSafe - Professional customer and document management.">
-  <title>DocuSafe | Professional Management</title>
+  <meta name="description" content="DocuSafe - Secure customer and document management.">
+  <title>DocuSafe | Secure Workspace</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,14 +20,18 @@
   </header>
 
   <main class="container">
+
     <section class="welcome">
       <span class="eyebrow">WELCOME TO DOCUSAFE</span>
-      <h1>Manage your work.<br><span>Secure your documents.</span></h1>
+      <h1>Manage your work.<br>
+        <span>Secure your documents.</span>
+      </h1>
       <p>Your professional workspace for customer records,
         documents and business operations.</p>
     </section>
 
-    <section class="login-card">
+    <!-- LOGIN SECTION -->
+    <section class="login-card" id="loginSection">
       <div class="card-icon">↗</div>
       <h2>Administrator sign in</h2>
       <p>Access your private workspace.</p>
@@ -64,12 +68,72 @@
       </div>
     </section>
 
+    <!-- ADMIN WORKSPACE -->
+    <section id="dashboardSection" class="dashboard hidden">
+
+      <div class="dashboard-header">
+        <div>
+          <span class="eyebrow">ADMINISTRATOR WORKSPACE</span>
+          <h2>Welcome to DocuSafe</h2>
+          <p>You are securely signed in.</p>
+        </div>
+
+        <button type="button" id="logoutButton" class="logout-button">
+          Sign out
+        </button>
+      </div>
+
+      <div class="admin-panel">
+        <div class="panel-icon">✓</div>
+        <div>
+          <h3>Authentication successful</h3>
+          <p>Your administrator account is connected to Supabase.</p>
+          <p class="admin-email" id="adminEmail"></p>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon">👥</span>
+          <h3>Customers</h3>
+          <p>Coming soon</p>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon">📁</span>
+          <h3>Documents</h3>
+          <p>Coming soon</p>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-icon">🔒</span>
+          <h3>Security</h3>
+          <p>Supabase connected</p>
+        </article>
+      </div>
+
+      <div class="coming-soon">
+        <h3>Your workspace is ready</h3>
+        <p>
+          Customer management, document uploads and activity
+          tracking will be added in the next development stage.
+        </p>
+      </div>
+
+    </section>
+
     <footer>
       <p>© 2026 DocuSafe. All rights reserved.</p>
       <p>Professional Customer & Document Management</p>
     </footer>
+
   </main>
 
+  <!-- Supabase JavaScript library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- DocuSafe application -->
   <script src="app.js"></script>
+
 </body>
 </html>
