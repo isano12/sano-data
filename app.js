@@ -11,8 +11,7 @@ const SUPABASE_URL =
 
 // Replace with your actual Supabase Publishable key
 const SUPABASE_PUBLISHABLE_KEY =
-  "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
-
+  "sb_publishable_XIY0vc-HpaHhjUnM4zSRGA_Z_skq1Eq";
 // Initialize Supabase
 if (!window.supabase) {
   throw new Error("Supabase library failed to load.");
