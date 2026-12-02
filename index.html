@@ -4,138 +4,254 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#176447">
-  <meta name="description" content="DocuSafe private customer and document archive">
-  <title>DocuSafe | Secure Archive</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>DocuSafe | Private Archive</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      color: #172033;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    header {
+      height: 70px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-bottom: 1px solid #e5e9f0;
+    }
+    .brand { font-size: 22px; font-weight: 800; color: #173b70; }
+    .brand span { color: #2385c8; }
+    .container { width: min(1100px, 90%); margin: 45px auto; }
+
+    .home {
+      text-align: center;
+      padding: 75px 20px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px #1720330b;
+    }
+    .home h1 { font-size: clamp(34px, 6vw, 58px); margin: 12px 0; }
+    .home h1 span { color: #237fc0; }
+    .home p { color: #64748b; line-height: 1.7; }
+    .primary {
+      background: #1769aa;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 22px;
+      font-weight: 700;
+    }
+    .primary:hover { background: #105487; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+    }
+    .feature, .panel, .login-card {
+      background: white;
+      border: 1px solid #e5e9f0;
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .feature h3 { margin-bottom: 8px; }
+    .feature p { color: #64748b; font-size: 14px; }
+
+    .login-wrap {
+      min-height: 65vh;
+      display: grid;
+      place-items: center;
+    }
+    .login-card { width: min(420px, 100%); padding: 32px; }
+    .login-card h1 { margin-top: 0; }
+    .field { margin: 17px 0; }
+    .field label { display: block; margin-bottom: 7px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      background: white;
+    }
+    .login-card button { width: 100%; }
+    .back {
+      background: none;
+      border: 0;
+      color: #1769aa;
+      margin-top: 18px;
+    }
+
+    .dashboard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+    .dashboard-top h1 { margin-bottom: 5px; }
+    .muted { color: #64748b; }
+    .logout {
+      background: white;
+      color: #a12c35;
+      border: 1px solid #e5bfc2;
+      border-radius: 7px;
+      padding: 10px 16px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .stat {
+      background: white;
+      padding: 20px;
+      border: 1px solid #e5e9f0;
+      border-radius: 12px;
+    }
+    .stat strong { display: block; font-size: 28px; margin-top: 8px; }
+    .tabs { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+    .tab {
+      padding: 11px 17px;
+      border: 1px solid #cbd5e1;
+      background: white;
+      border-radius: 8px;
+    }
+    .tab.active { background: #1769aa; color: white; border-color: #1769aa; }
+    .panel { margin-bottom: 20px; }
+    .panel h2 { margin-top: 0; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 18px;
+    }
+    .wide { grid-column: 1 / -1; }
+    .message { margin-top: 12px; font-size: 14px; }
+    .record {
+      padding: 14px 0;
+      border-bottom: 1px solid #e5e9f0;
+    }
+    .record:last-child { border-bottom: 0; }
+    .record strong { display: block; margin-bottom: 5px; }
+    footer {
+      text-align: center;
+      color: #8490a1;
+      padding: 25px;
+      font-size: 13px;
+    }
+    @media (max-width: 650px) {
+      .features, .stats, .form-grid { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+      .home { padding: 45px 18px; }
+    }
+  </style>
 </head>
 <body>
-<header class="header">
-  <a href="#" class="brand" id="homeLink">
-    <span class="brand-icon">D</span>
-    <span>DocuSafe</span>
-  </a>
-  <span class="header-label">PRIVATE WORK ARCHIVE</span>
+
+<header>
+  <div class="brand">Docu<span>Safe</span></div>
+  <div class="muted">PRIVATE DOCUMENT ARCHIVE</div>
 </header>
 
-<main class="container">
-
+<main>
   <!-- HOME PAGE -->
-  <section id="homeSection" class="page-section">
-    <div class="home-content">
-      <span class="eyebrow">DOCUSAFE PRIVATE ARCHIVE</span>
+  <section id="homeSection" class="container">
+    <div class="home">
+      <p><strong>DOCUSAFE PRIVATE ARCHIVE</strong></p>
       <h1>Your work.<br><span>Safely stored.</span></h1>
-      <p>Securely organize customer records and work documents in one private place.</p>
-      <button type="button" id="openLoginButton">
-        Administrator Login
-      </button>
+      <p>A private place to organize customer records and work documents.</p>
+      <button id="openLoginButton" class="primary">Administrator Login</button>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <h3>👥 Customer Records</h3>
+        <p>Keep customer information organized.</p>
+      </div>
+      <div class="feature">
+        <h3>📁 Document Archive</h3>
+        <p>Store and find your work documents.</p>
+      </div>
+      <div class="feature">
+        <h3>🔒 Private Storage</h3>
+        <p>Administrator access to your archive.</p>
+      </div>
     </div>
   </section>
 
   <!-- LOGIN PAGE -->
-  <section id="loginSection" class="page-section hidden">
-    <div class="login-card">
-      <div class="card-icon">D</div>
-      <span class="eyebrow">PRIVATE ACCESS</span>
-      <h2>Administrator Login</h2>
-      <p>Sign in to access your document archive.</p>
-
-      <form id="loginForm">
-        <label for="email">Email address</label>
-        <input id="email" type="email" autocomplete="username" required>
-
-        <label for="password">Password</label>
-        <input id="password" type="password" autocomplete="current-password" required>
-
-        <button type="submit" id="loginButton">Sign in</button>
-        <p id="message" class="message" aria-live="polite"></p>
-      </form>
-
-      <button type="button" id="backHomeButton" class="secondary-button">
-        Back to Home
-      </button>
+  <section id="loginSection" class="container hidden">
+    <div class="login-wrap">
+      <div class="login-card">
+        <h1>Administrator Login</h1>
+        <p class="muted">Sign in to access your private archive.</p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button id="loginButton" class="primary" type="submit">Sign in</button>
+          <p id="message" class="message" role="status"></p>
+        </form>
+        <button id="backHomeButton" class="back" type="button">← Back to Home</button>
+      </div>
     </div>
   </section>
 
   <!-- ADMIN DASHBOARD -->
-  <section id="dashboardSection" class="hidden">
-
-    <div class="dashboard-heading">
+  <section id="dashboardSection" class="container hidden">
+    <div class="dashboard-top">
       <div>
-        <span class="eyebrow">ADMINISTRATOR WORKSPACE</span>
-        <h1>My Work Archive</h1>
-        <p id="adminEmail" class="admin-email"></p>
+        <h1>Admin Dashboard</h1>
+        <div class="muted">Signed in as <span id="adminEmail"></span></div>
       </div>
-      <button type="button" id="logoutButton" class="secondary-button">
-        Sign out
-      </button>
+      <button id="logoutButton" class="logout" type="button">Sign out</button>
     </div>
 
-    <!-- DASHBOARD NAVIGATION -->
-    <nav class="workspace-nav">
-      <button type="button" class="nav-button active" data-page="overviewPage">Overview</button>
-      <button type="button" class="nav-button" data-page="customersPage">Customers</button>
-      <button type="button" class="nav-button" data-page="documentsPage">Documents</button>
-    </nav>
+    <div class="stats">
+      <div class="stat">Total Customers<strong id="totalCustomers">0</strong></div>
+      <div class="stat">Total Documents<strong id="totalDocuments">0</strong></div>
+      <div class="stat">Pending Customers<strong id="pendingCustomers">0</strong></div>
+    </div>
 
-    <!-- OVERVIEW -->
-    <section id="overviewPage" class="workspace-page">
-      <h2>Overview</h2>
-      <p class="section-description">Summary of your saved work.</p>
+    <div class="tabs">
+      <button class="tab active" id="customersTab" type="button">Customer Records</button>
+      <button class="tab" id="documentsTab" type="button">Document Archive</button>
+    </div>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span>👥</span>
-          <p>Total Customers</p>
-          <h2 id="totalCustomers">0</h2>
-        </div>
-        <div class="stat-card">
-          <span>📁</span>
-          <p>Total Documents</p>
-          <h2 id="totalDocuments">0</h2>
-        </div>
-        <div class="stat-card">
-          <span>⏳</span>
-          <p>Pending</p>
-          <h2 id="pendingCustomers">0</h2>
-        </div>
-        <div class="stat-card">
-          <span>✓</span>
-          <p>Completed</p>
-          <h2 id="completedCustomers">0</h2>
-        </div>
-      </div>
-    </section>
-
-    <!-- CUSTOMERS -->
-    <section id="customersPage" class="workspace-page hidden">
+    <!-- CUSTOMER RECORDS -->
+    <section id="customersSection">
       <div class="panel">
-        <span class="eyebrow">CUSTOMER RECORDS</span>
-        <h2 id="formTitle">Add New Customer</h2>
-        <p class="section-description">Save the customer's information and the service provided.</p>
-
+        <h2 id="formTitle">Add Customer</h2>
         <form id="customerForm">
           <div class="form-grid">
             <div class="field">
-              <label for="customerName">Customer full name *</label>
-              <input id="customerName" type="text" required>
+              <label for="customerName">Full name</label>
+              <input id="customerName" required>
             </div>
-
             <div class="field">
-              <label for="customerPhone">Phone number</label>
-              <input id="customerPhone" type="tel">
+              <label for="customerPhone">Phone</label>
+              <input id="customerPhone">
             </div>
-
             <div class="field">
-              <label for="customerEmail">Email address</label>
+              <label for="customerEmail">Email</label>
               <input id="customerEmail" type="email">
             </div>
-
             <div class="field">
-              <label for="customerService">Work done / Service *</label>
-              <input id="customerService" type="text" required>
+              <label for="customerService">Service / Work</label>
+              <input id="customerService" required>
             </div>
-
             <div class="field">
               <label for="customerStatus">Status</label>
               <select id="customerStatus">
@@ -144,112 +260,83 @@
               </select>
             </div>
           </div>
-
-          <div class="form-actions">
-            <button type="submit" id="saveCustomerButton">Save Customer</button>
-            <button type="button" id="cancelEditButton" class="secondary-button hidden">Cancel Edit</button>
-          </div>
-          <p id="customerMessage" class="message" aria-live="polite"></p>
+          <button id="saveCustomerButton" class="primary" type="submit">Save Customer</button>
+          <button id="cancelEditButton" class="tab hidden" type="button">Cancel Edit</button>
+          <p id="customerMessage" class="message" role="status"></p>
         </form>
       </div>
 
       <div class="panel">
-        <div class="list-heading">
-          <div>
-            <h2>Customer List</h2>
-            <p class="section-description">Your saved customers.</p>
-          </div>
-          <button type="button" id="refreshButton" class="secondary-button">Refresh</button>
+        <h2>Customer List</h2>
+        <div class="field">
+          <label for="searchInput">Search customers</label>
+          <input id="searchInput" placeholder="Search by name, phone or email">
         </div>
-
-        <div class="search-row">
-          <input id="searchInput" type="search" placeholder="Search customers...">
+        <div class="field">
+          <label for="statusFilter">Filter by status</label>
           <select id="statusFilter">
-            <option value="all">All statuses</option>
+            <option value="">All statuses</option>
             <option value="pending">Pending</option>
             <option value="completed">Completed</option>
           </select>
         </div>
-
-        <div id="loadingMessage" class="empty-state hidden">Loading...</div>
-        <div id="customerList" class="customer-list"></div>
-        <div id="emptyMessage" class="empty-state hidden">No customers found.</div>
+        <p id="loadingMessage" class="muted">Loading customers...</p>
+        <div id="customerList"></div>
+        <p id="emptyMessage" class="muted hidden">No customers found.</p>
+        <button id="refreshButton" class="tab" type="button">Refresh Customers</button>
       </div>
     </section>
 
-    <!-- DOCUMENTS -->
-    <section id="documentsPage" class="workspace-page hidden">
+    <!-- DOCUMENT ARCHIVE -->
+    <section id="documentsSection" class="hidden">
       <div class="panel">
-        <span class="eyebrow">DOCUMENT STORAGE</span>
         <h2>Save Work Document</h2>
-        <p class="section-description">Save the customer's document and work details.</p>
-
         <form id="documentForm">
           <div class="form-grid">
-            <div class="field">
-              <label for="documentCustomer">Customer *</label>
+            <div class="field wide">
+              <label for="documentCustomer">Customer</label>
               <select id="documentCustomer" required>
                 <option value="">Select customer</option>
               </select>
             </div>
-
             <div class="field">
-              <label for="workDone">Work done *</label>
-              <input id="workDone" type="text" required placeholder="What did you do?">
+              <label for="documentName">Document title</label>
+              <input id="documentName" required>
             </div>
-
             <div class="field">
-              <label for="documentName">Document name *</label>
-              <input id="documentName" type="text" required placeholder="Name of document">
-            </div>
-
-            <div class="field">
-              <label for="workDate">Date work was done *</label>
+              <label for="workDate">Date work was done</label>
               <input id="workDate" type="date" required>
             </div>
-
-            <div class="field">
-              <label for="documentFile">Choose document *</label>
-              <input id="documentFile" type="file"
-                accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+            <div class="field wide">
+              <label for="workDone">Description of work done</label>
+              <input id="workDone" required>
+            </div>
+            <div class="field wide">
+              <label for="documentFile">Choose document file</label>
+              <input id="documentFile" type="file" required>
             </div>
           </div>
-
-          <p class="security-note">
-            The date and time saved will be recorded automatically.
-          </p>
-
-          <button type="submit" id="saveDocumentButton">Save Document</button>
-          <p id="documentMessage" class="message" aria-live="polite"></p>
+          <button id="saveDocumentButton" class="primary" type="submit">Save Document</button>
+          <p id="documentMessage" class="message" role="status"></p>
         </form>
       </div>
 
       <div class="panel">
-        <div class="list-heading">
-          <div>
-            <h2>Document Archive</h2>
-            <p class="section-description">Search your saved work documents.</p>
-          </div>
-          <button type="button" id="refreshDocumentsButton" class="secondary-button">Refresh</button>
+        <h2>Document Archive</h2>
+        <div class="field">
+          <label for="documentSearchInput">Search documents</label>
+          <input id="documentSearchInput" placeholder="Search document or customer">
         </div>
-
-        <input id="documentSearchInput" type="search"
-          placeholder="Search customer, work or document name...">
-
-        <div id="documentLoadingMessage" class="empty-state hidden">Loading documents...</div>
-        <div id="documentList" class="customer-list"></div>
-        <div id="documentEmptyMessage" class="empty-state hidden">No documents saved yet.</div>
+        <p id="documentLoadingMessage" class="muted"></p>
+        <div id="documentList"></div>
+        <p id="documentEmptyMessage" class="muted hidden">No documents found.</p>
+        <button id="refreshDocumentsButton" class="tab" type="button">Refresh Documents</button>
       </div>
     </section>
-
   </section>
-
-  <footer>
-    <p>© 2026 DocuSafe. All rights reserved.</p>
-    <p>Private Customer & Work Document Archive</p>
-  </footer>
-
 </main>
+
+<footer>© 2026 DocuSafe. Private administrator archive.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
