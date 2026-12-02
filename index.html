@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#176447">
-  <meta name="description" content="DocuSafe - Secure customer and document management.">
-  <title>DocuSafe | Secure Workspace</title>
+  <meta name="description" content="DocuSafe customer and document management.">
+  <title>DocuSafe | Customer Management</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,103 +21,176 @@
 
   <main class="container">
 
-    <section class="welcome">
-      <span class="eyebrow">WELCOME TO DOCUSAFE</span>
-      <h1>Manage your work.<br>
-        <span>Secure your documents.</span>
-      </h1>
-      <p>Your professional workspace for customer records,
-        documents and business operations.</p>
-    </section>
+    <!-- LOGIN -->
+    <section id="loginSection" class="login-section">
+      <div class="welcome">
+        <span class="eyebrow">WELCOME TO DOCUSAFE</span>
+        <h1>Manage your work.<br>
+          <span>Secure your documents.</span>
+        </h1>
+        <p>Your professional workspace for customer records,
+          documents and business operations.</p>
+      </div>
 
-    <!-- LOGIN SECTION -->
-    <section class="login-card" id="loginSection">
-      <div class="card-icon">↗</div>
-      <h2>Administrator sign in</h2>
-      <p>Access your private workspace.</p>
+      <div class="login-card">
+        <div class="card-icon">↗</div>
+        <h2>Administrator sign in</h2>
+        <p>Access your private workspace.</p>
 
-      <form id="loginForm">
-        <label for="email">Email address</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="admin@example.com"
-          autocomplete="username"
-          required
-        >
+        <form id="loginForm">
+          <label for="email">Email address</label>
+          <input type="email" id="email"
+            placeholder="admin@example.com"
+            autocomplete="username" required>
 
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="Enter your password"
-          autocomplete="current-password"
-          required
-        >
+          <label for="password">Password</label>
+          <input type="password" id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password" required>
 
-        <button type="submit" id="loginButton">
-          Sign in to DocuSafe
-        </button>
+          <button type="submit" id="loginButton">
+            Sign in to DocuSafe
+          </button>
 
-        <p id="message" class="message" aria-live="polite"></p>
-      </form>
+          <p id="message" class="message" aria-live="polite"></p>
+        </form>
 
-      <div class="security-note">
-        <span>🔒</span>
-        Your workspace is designed with security in mind.
+        <div class="security-note">
+          🔒 Your workspace is designed with security in mind.
+        </div>
       </div>
     </section>
 
-    <!-- ADMIN WORKSPACE -->
-    <section id="dashboardSection" class="dashboard hidden">
+    <!-- DASHBOARD -->
+    <section id="dashboardSection" class="hidden">
 
-      <div class="dashboard-header">
+      <div class="dashboard-heading">
         <div>
           <span class="eyebrow">ADMINISTRATOR WORKSPACE</span>
-          <h2>Welcome to DocuSafe</h2>
+          <h1>Welcome to DocuSafe</h1>
           <p>You are securely signed in.</p>
+          <p class="admin-email" id="adminEmail"></p>
         </div>
 
-        <button type="button" id="logoutButton" class="logout-button">
+        <button id="logoutButton" class="secondary-button">
           Sign out
         </button>
       </div>
 
-      <div class="admin-panel">
-        <div class="panel-icon">✓</div>
-        <div>
-          <h3>Authentication successful</h3>
-          <p>Your administrator account is connected to Supabase.</p>
-          <p class="admin-email" id="adminEmail"></p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-icon">👥</span>
+          <p>Total Customers</p>
+          <h2 id="totalCustomers">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">⏳</span>
+          <p>Pending</p>
+          <h2 id="pendingCustomers">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">✓</span>
+          <p>Completed</p>
+          <h2 id="completedCustomers">0</h2>
         </div>
       </div>
 
-      <div class="stats-grid">
-        <article class="stat-card">
-          <span class="stat-icon">👥</span>
-          <h3>Customers</h3>
-          <p>Coming soon</p>
-        </article>
+      <!-- ADD CUSTOMER -->
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">CUSTOMER RECORDS</span>
+            <h2 id="formTitle">Add New Customer</h2>
+            <p>Enter the customer's information below.</p>
+          </div>
+        </div>
 
-        <article class="stat-card">
-          <span class="stat-icon">📁</span>
-          <h3>Documents</h3>
-          <p>Coming soon</p>
-        </article>
+        <form id="customerForm">
+          <div class="form-grid">
 
-        <article class="stat-card">
-          <span class="stat-icon">🔒</span>
-          <h3>Security</h3>
-          <p>Supabase connected</p>
-        </article>
+            <div class="field">
+              <label for="customerName">Full name *</label>
+              <input id="customerName" type="text"
+                placeholder="Customer full name" required>
+            </div>
+
+            <div class="field">
+              <label for="customerPhone">Phone number</label>
+              <input id="customerPhone" type="tel"
+                placeholder="+250 7XX XXX XXX">
+            </div>
+
+            <div class="field">
+              <label for="customerEmail">Email address</label>
+              <input id="customerEmail" type="email"
+                placeholder="customer@example.com">
+            </div>
+
+            <div class="field">
+              <label for="customerService">Service *</label>
+              <input id="customerService" type="text"
+                placeholder="Service requested" required>
+            </div>
+
+            <div class="field">
+              <label for="customerStatus">Status</label>
+              <select id="customerStatus">
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="saveCustomerButton">
+              Save Customer
+            </button>
+            <button type="button" id="cancelEditButton"
+              class="secondary-button hidden">
+              Cancel Edit
+            </button>
+          </div>
+
+          <p id="customerMessage" class="message"
+            aria-live="polite"></p>
+        </form>
       </div>
 
-      <div class="coming-soon">
-        <h3>Your workspace is ready</h3>
-        <p>
-          Customer management, document uploads and activity
-          tracking will be added in the next development stage.
-        </p>
+      <!-- CUSTOMER LIST -->
+      <div class="panel">
+        <div class="list-heading">
+          <div>
+            <h2>All Customers</h2>
+            <p>Manage your customer records.</p>
+          </div>
+          <button id="refreshButton" class="secondary-button">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <div class="search-row">
+          <input id="searchInput" type="search"
+            placeholder="Search by name, phone, email or service...">
+
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <div id="loadingMessage" class="empty-state hidden">
+          Loading customers...
+        </div>
+
+        <div id="customerList" class="customer-list"></div>
+
+        <div id="emptyMessage" class="empty-state hidden">
+          No customers found. Add your first customer above.
+        </div>
       </div>
 
     </section>
@@ -129,11 +202,7 @@
 
   </main>
 
-  <!-- Supabase JavaScript library -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- DocuSafe application -->
   <script src="app.js"></script>
-
 </body>
 </html>
