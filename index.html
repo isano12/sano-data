@@ -5,31 +5,65 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#176447">
-  <meta name="description" content="DocuSafe customer and document management.">
-  <title>DocuSafe | Customer Management</title>
+  <meta name="description" content="DocuSafe secure customer and work document archive.">
+  <title>DocuSafe | Secure Document Archive</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <header class="header">
-    <a href="#" class="brand">
+    <a href="#" class="brand" id="homeLink">
       <span class="brand-icon">D</span>
       <span>DocuSafe</span>
     </a>
-    <span class="header-label">SECURE WORKSPACE</span>
+    <span class="header-label">SECURE DOCUMENT STORAGE</span>
   </header>
 
   <main class="container">
 
-    <!-- LOGIN -->
-    <section id="loginSection" class="login-section">
+    <!-- HOME PAGE -->
+    <section id="homeSection" class="home-section">
       <div class="welcome">
-        <span class="eyebrow">WELCOME TO DOCUSAFE</span>
-        <h1>Manage your work.<br>
-          <span>Secure your documents.</span>
+        <span class="eyebrow">DOCUSAFE PRIVATE ARCHIVE</span>
+        <h1>Your work.<br>
+          <span>Safely stored.</span>
         </h1>
-        <p>Your professional workspace for customer records,
-          documents and business operations.</p>
+        <p>
+          A secure place to keep customer information
+          and important work documents organized.
+        </p>
+        <button type="button" id="openLoginButton">
+          Administrator Login
+        </button>
+      </div>
+
+      <div class="home-features">
+        <div class="feature-card">
+          <span class="stat-icon">👥</span>
+          <h3>Customer Records</h3>
+          <p>Keep customer information organized.</p>
+        </div>
+        <div class="feature-card">
+          <span class="stat-icon">📁</span>
+          <h3>Document Archive</h3>
+          <p>Store and find your work documents.</p>
+        </div>
+        <div class="feature-card">
+          <span class="stat-icon">🔒</span>
+          <h3>Private Storage</h3>
+          <p>Access your archive through administrator login.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="loginSection" class="login-section hidden">
+      <div class="welcome">
+        <span class="eyebrow">ADMINISTRATOR ACCESS</span>
+        <h1>Welcome to<br>
+          <span>DocuSafe.</span>
+        </h1>
+        <p>Sign in to access your private document archive.</p>
       </div>
 
       <div class="login-card">
@@ -56,19 +90,24 @@
         </form>
 
         <div class="security-note">
-          🔒 Your workspace is designed with security in mind.
+          🔒 Private administrator access.
         </div>
       </div>
+
+      <button type="button" id="backHomeButton"
+        class="secondary-button">
+        Back to Home
+      </button>
     </section>
 
-    <!-- DASHBOARD -->
+    <!-- ADMIN DASHBOARD -->
     <section id="dashboardSection" class="hidden">
 
       <div class="dashboard-heading">
         <div>
           <span class="eyebrow">ADMINISTRATOR WORKSPACE</span>
-          <h1>Welcome to DocuSafe</h1>
-          <p>You are securely signed in.</p>
+          <h1>DocuSafe Archive</h1>
+          <p>Manage customers and work documents.</p>
           <p class="admin-email" id="adminEmail"></p>
         </div>
 
@@ -77,6 +116,7 @@
         </button>
       </div>
 
+      <!-- STATISTICS -->
       <div class="stats-grid">
         <div class="stat-card">
           <span class="stat-icon">👥</span>
@@ -85,25 +125,25 @@
         </div>
 
         <div class="stat-card">
+          <span class="stat-icon">📁</span>
+          <p>Total Documents</p>
+          <h2 id="totalDocuments">0</h2>
+        </div>
+
+        <div class="stat-card">
           <span class="stat-icon">⏳</span>
           <p>Pending</p>
           <h2 id="pendingCustomers">0</h2>
         </div>
-
-        <div class="stat-card">
-          <span class="stat-icon">✓</span>
-          <p>Completed</p>
-          <h2 id="completedCustomers">0</h2>
-        </div>
       </div>
 
-      <!-- ADD CUSTOMER -->
+      <!-- CUSTOMER FORM -->
       <div class="panel">
         <div class="panel-heading">
           <div>
             <span class="eyebrow">CUSTOMER RECORDS</span>
             <h2 id="formTitle">Add New Customer</h2>
-            <p>Enter the customer's information below.</p>
+            <p>Save the customer's information.</p>
           </div>
         </div>
 
@@ -173,7 +213,7 @@
 
         <div class="search-row">
           <input id="searchInput" type="search"
-            placeholder="Search by name, phone, email or service...">
+            placeholder="Search customers...">
 
           <select id="statusFilter">
             <option value="all">All statuses</option>
@@ -189,7 +229,99 @@
         <div id="customerList" class="customer-list"></div>
 
         <div id="emptyMessage" class="empty-state hidden">
-          No customers found. Add your first customer above.
+          No customers found.
+        </div>
+      </div>
+
+      <!-- DOCUMENT UPLOAD -->
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">WORK DOCUMENT STORAGE</span>
+            <h2>Save Work Document</h2>
+            <p>Keep the document and details of the work you completed.</p>
+          </div>
+        </div>
+
+        <form id="documentForm">
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="documentCustomer">Customer *</label>
+              <select id="documentCustomer" required>
+                <option value="">Select customer</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="workDone">Work Done *</label>
+              <input id="workDone" type="text"
+                placeholder="What did you do for the customer?"
+                required>
+            </div>
+
+            <div class="field">
+              <label for="documentName">Document Name *</label>
+              <input id="documentName" type="text"
+                placeholder="e.g. Passport Application"
+                required>
+            </div>
+
+            <div class="field">
+              <label for="workDate">Date Work Was Done *</label>
+              <input id="workDate" type="date" required>
+            </div>
+
+            <div class="field">
+              <label for="documentFile">Choose Work Document *</label>
+              <input id="documentFile" type="file"
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
+                required>
+            </div>
+
+          </div>
+
+          <p class="security-note">
+            Date Saved will be recorded automatically when the document is saved.
+          </p>
+
+          <div class="form-actions">
+            <button type="submit" id="saveDocumentButton">
+              Save Document
+            </button>
+          </div>
+
+          <p id="documentMessage" class="message"
+            aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- DOCUMENT ARCHIVE -->
+      <div class="panel">
+        <div class="list-heading">
+          <div>
+            <span class="eyebrow">YOUR WORK ARCHIVE</span>
+            <h2>Document Archive</h2>
+            <p>Find documents saved for your customers.</p>
+          </div>
+
+          <button type="button" id="refreshDocumentsButton"
+            class="secondary-button">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <input id="documentSearchInput" type="search"
+          placeholder="Search by customer, work or document name...">
+
+        <div id="documentLoadingMessage" class="empty-state hidden">
+          Loading documents...
+        </div>
+
+        <div id="documentList" class="customer-list"></div>
+
+        <div id="documentEmptyMessage" class="empty-state hidden">
+          No documents saved yet.
         </div>
       </div>
 
@@ -197,7 +329,7 @@
 
     <footer>
       <p>© 2026 DocuSafe. All rights reserved.</p>
-      <p>Professional Customer & Document Management</p>
+      <p>Secure Customer & Work Document Archive</p>
     </footer>
 
   </main>
