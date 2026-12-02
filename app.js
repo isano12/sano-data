@@ -1,23 +1,27 @@
 
 "use strict";
-/* =========================================
-"use strict";
 
-/* =====================================
+/* =========================================
    DOCUSAFE - DOCUMENT ARCHIVE
    Supabase Authentication + File Storage
-===================================== */
+========================================= */
 
-const SUPABASE_URL =
-  "https://vrzokbxujxloyrycjvyh.supabase.co";
+const SUPABASE_URL = "https://vrzokbxujxloyrycjvyh.supabase.co";
 
-// SIGAZA PUBLISHABLE KEY YAWE YA MBERE KURI UYU MURONGO
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XIY0vc-HpaHhjUnM4zSRGA_Z_skq1Eq";
+// Shyiramo Publishable key yawe nyayo hano.
+const SUPABASE_PUBLISHABLE_KEY = "SHYIRAMO_PUBLISHABLE_KEY_YAWE";
 
 const BUCKET = "docusafe-documents";
 
 if (!window.supabase) {
-  throw new Error("Supabase library failed to load.");
+  throw new Error("Supabase library failed to load. Check index.html.");
+}
+
+if (
+  !SUPABASE_PUBLISHABLE_KEY ||
+  SUPABASE_PUBLISHABLE_KEY === "SHYIRAMO_PUBLISHABLE_KEY_YAWE"
+) {
+  throw new Error("Shyiramo Supabase Publishable key muri app.js.");
 }
 
 const db = window.supabase.createClient(
@@ -35,6 +39,7 @@ const DocuSafe = {
   message(id, text, type = "info") {
     const element = this.el(id);
     if (!element) return;
+
     element.textContent = text;
     element.style.color =
       type === "error" ? "#b42318" :
@@ -53,6 +58,7 @@ const DocuSafe = {
       if (event === "SIGNED_IN" && session) {
         setTimeout(() => this.openDashboard(session.user), 0);
       }
+
       if (event === "SIGNED_OUT") {
         this.showLogin();
       }
@@ -62,7 +68,6 @@ const DocuSafe = {
   showLogin() {
     this.el("loginSection")?.classList.remove("hidden");
     this.el("dashboardSection")?.classList.add("hidden");
-    if (this.el("password")) this.el("password").value = "";
   },
 
   async openDashboard(user) {
@@ -73,22 +78,24 @@ const DocuSafe = {
       this.el("adminEmail").textContent = user.email || "";
     }
 
-    this.showDocumentsSection();
     await this.loadDocuments();
   },
 
   async checkSession() {
-    const { data, error } = await db.auth.getSession();
+    try {
+      const { data, error } = await db.auth.getSession();
 
-    if (error) {
-      this.showLogin();
-      return;
-    }
+      if (error) throw error;
 
-    if (data.session) {
-      await this.openDashboard(data.session.user);
-    } else {
+      if (data.session) {
+        await this.openDashboard(data.session.user);
+      } else {
+        this.showLogin();
+      }
+    } catch (error) {
+      console.error("SESSION ERROR:", error);
       this.showLogin();
+      this.message("message", error.message, "error");
     }
   },
 
@@ -99,14 +106,21 @@ const DocuSafe = {
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      const email = this.el("email").value.trim();
-      const password = this.el("password").value;
+      const email = this.el("email")?.value.trim();
+      const password = this.el("password")?.value;
       const button = this.el("loginButton");
 
-      button.disabled = true;
-      button.textContent = "Signing in...";
+      if (!email || !password) {
+        this.message("message", "Injiza email na password.", "error");
+        return;
+      }
 
-      this.message("message", "Connecting securely...");
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Signing in...";
+      }
+
+      this.message("message", "Connecting...");
 
       try {
         const { data, error } = await db.auth.signInWithPassword({
@@ -117,12 +131,15 @@ const DocuSafe = {
         if (error) throw error;
 
         await this.openDashboard(data.user);
-        this.message("message", "Welcome to DocuSafe!", "success");
+        this.message("message", "Winjiye muri DocuSafe neza.", "success");
       } catch (error) {
+        console.error("LOGIN ERROR:", error);
         this.message("message", "Login error: " + error.message, "error");
       } finally {
-        button.disabled = false;
-        button.textContent = "Administrator Login";
+        if (button) {
+          button.disabled = false;
+          button.textContent = "Administrator Login";
+        }
       }
     });
   },
@@ -130,6 +147,7 @@ const DocuSafe = {
   setupLogout() {
     this.el("logoutButton")?.addEventListener("click", async () => {
       const { error } = await db.auth.signOut();
+
       if (error) {
         alert("Logout error: " + error.message);
       } else {
@@ -153,10 +171,6 @@ const DocuSafe = {
     });
   },
 
-  showDocumentsSection() {
-    this.el("documentFormSection")?.classList.add("hidden");
-  },
-
   setupDocumentForm() {
     const form = this.el("documentForm");
     if (!form) return;
@@ -168,17 +182,19 @@ const DocuSafe = {
       const file = this.el("documentFile")?.files?.[0];
 
       if (!file) {
-        this.message("documentMessage", "Please choose a document.", "error");
+        this.message("documentMessage", "Hitamo file ushaka kubika.", "error");
         return;
       }
 
       if (file.size > 50 * 1024 * 1024) {
-        this.message("documentMessage", "File is larger than 50 MB.", "error");
+        this.message("documentMessage", "File irenze 50 MB.", "error");
         return;
       }
 
-      button.disabled = true;
-      button.textContent = "Saving document...";
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Saving document...";
+      }
 
       let uploadedPath = null;
 
@@ -187,7 +203,7 @@ const DocuSafe = {
           await db.auth.getUser();
 
         if (authError || !authData.user) {
-          throw new Error("Please sign in again.");
+          throw new Error("Ongera winjire muri DocuSafe.");
         }
 
         const user = authData.user;
@@ -205,12 +221,12 @@ const DocuSafe = {
         uploadedPath = path;
 
         const record = {
-          customer_name: this.el("customerName").value.trim(),
-          customer_phone: this.el("customerPhone").value.trim() || null,
-          category: this.el("documentCategory").value,
-          document_title: this.el("documentTitle").value.trim(),
-          work_date: this.el("workDate").value,
-          work_description: this.el("workDescription").value.trim(),
+          customer_name: this.el("customerName")?.value.trim(),
+          customer_phone: this.el("customerPhone")?.value.trim() || null,
+          category: this.el("documentCategory")?.value,
+          document_title: this.el("documentTitle")?.value.trim(),
+          work_date: this.el("workDate")?.value || null,
+          work_description: this.el("workDescription")?.value.trim(),
           file_name: file.name,
           storage_path: path
         };
@@ -223,25 +239,31 @@ const DocuSafe = {
 
         form.reset();
         this.el("documentFormSection")?.classList.add("hidden");
-        this.message("documentMessage", "Document saved successfully!", "success");
+
+        this.message(
+          "documentMessage",
+          "Document yabitswe neza!",
+          "success"
+        );
 
         await this.loadDocuments();
       } catch (error) {
         console.error("DOCUSAFE SAVE ERROR:", error);
 
-        // Remove uploaded file if saving its database record failed.
         if (uploadedPath) {
           await db.storage.from(BUCKET).remove([uploadedPath]);
         }
 
         this.message(
           "documentMessage",
-          "Could not save document: " + error.message,
+          "Kubika byanze: " + error.message,
           "error"
         );
       } finally {
-        button.disabled = false;
-        button.textContent = "Save Document";
+        if (button) {
+          button.disabled = false;
+          button.textContent = "Save Document";
+        }
       }
     });
   },
@@ -273,13 +295,14 @@ const DocuSafe = {
 
       this.message(
         "documentLoadingMessage",
-        this.documents.length ? "" : "No documents saved yet."
+        this.documents.length ? "" : "Nta nyandiko zirabikwa."
       );
     } catch (error) {
       console.error("DOCUSAFE LOAD ERROR:", error);
+
       this.message(
         "documentLoadingMessage",
-        "Could not load documents: " + error.message,
+        "Gufungura inyandiko byanze: " + error.message,
         "error"
       );
     }
@@ -289,15 +312,24 @@ const DocuSafe = {
     const today = new Date().toLocaleDateString();
 
     const savedToday = this.documents.filter((doc) => {
-      if (!doc.created_at) return false;
-      return new Date(doc.created_at).toLocaleDateString() === today;
+      return doc.created_at &&
+        new Date(doc.created_at).toLocaleDateString() === today;
     }).length;
+
+    const categories = new Set(
+      this.documents.map((doc) => doc.category).filter(Boolean)
+    );
 
     if (this.el("totalDocuments")) {
       this.el("totalDocuments").textContent = this.documents.length;
     }
+
     if (this.el("todayDocuments")) {
       this.el("todayDocuments").textContent = savedToday;
+    }
+
+    if (this.el("totalCategories")) {
+      this.el("totalCategories").textContent = categories.size;
     }
   },
 
@@ -307,8 +339,9 @@ const DocuSafe = {
 
     list.replaceChildren();
 
-    const search = (this.el("documentSearchInput")?.value || "")
-      .toLowerCase().trim();
+    const search = (
+      this.el("documentSearchInput")?.value || ""
+    ).toLowerCase().trim();
 
     const category = this.el("categoryFilter")?.value || "";
 
@@ -337,7 +370,8 @@ const DocuSafe = {
       row.className = "document-row";
 
       const title = document.createElement("strong");
-      title.textContent = doc.document_title || doc.file_name || "Document";
+      title.textContent =
+        doc.document_title || doc.file_name || "Document";
 
       const details = document.createElement("p");
       details.className = "muted";
@@ -359,344 +393,51 @@ const DocuSafe = {
       openButton.type = "button";
       openButton.className = "secondary";
       openButton.textContent = "Open / Download";
-      openButton.addEventListener("click", () => this.openDocument(doc));
 
-      row.append(title, details, description, saved, openButton);
+      openButton.addEventListener("click", async () => {
+        if (!doc.storage_path) {
+          alert("File location ntibonetse.");
+          return;
+        }
+
+        openButton.disabled = true;
+        openButton.textContent = "Opening...";
+
+        try {
+          const { data, error } = await db.storage
+            .from(BUCKET)
+            .createSignedUrl(doc.storage_path, 60);
+
+          if (error) throw error;
+
+          window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+        } catch (error) {
+          console.error("FILE OPEN ERROR:", error);
+          alert("Gufungura file byanze: " + error.message);
+        } finally {
+          openButton.disabled = false;
+          openButton.textContent = "Open / Download";
+        }
+      });
+
+      row.append(
+        title,
+        details,
+        description,
+        saved,
+        openButton
+      );
+
       list.appendChild(row);
     });
-  },
-
-  async openDocument(doc) {
-    if (!doc.storage_path) {
-      alert("This record has no stored file path.");
-      return;
-    }
-
-    try {
-      const { data, error } = await db.storage
-        .from(BUCKET)
-        .createSignedUrl(doc.storage_path, 60);
-
-      if (error) throw error;
-
-      window.open(data.signedUrl, "_blank", "noopener");
-    } catch (error) {
-      alert("Could not open document: " + error.message);
-    }
   }
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (
-    !SUPABASE_PUBLISHABLE_KEY ||
-    SUPABASE_PUBLISHABLE_KEY === "SHYIRAMO_PUBLISHABLE_KEY_YAWE"
-  ) {
-    alert("Add your Supabase Publishable key in app.js.");
-    return;
+  try {
+    DocuSafe.init();
+  } catch (error) {
+    console.error("DOCUSAFE START ERROR:", error);
+    alert("DocuSafe error: " + error.message);
   }
-
-  DocuSafe.init();
-});
-
-   DOCUSAFE PROFESSIONAL 2.2
-   Supabase Authentication & Error Detection
-========================================= */
-
-// SUPABASE CONFIGURATION
-const SUPABASE_URL =
-  "https://vrzokbxujxloyrycjvyh.supabase.co";
-
-// Replace with your actual Supabase Publishable key
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_XIY0vc-HpaHhjUnM4zSRGA_Z_skq1Eq";
-// Initialize Supabase
-if (!window.supabase) {
-  throw new Error("Supabase library failed to load.");
-}
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
-
-// =========================================
-// DOCUSAFE APPLICATION
-// =========================================
-
-const DocuSafe = {
-
-  // INITIALIZE
-  init() {
-    console.log("DocuSafe 2.2 initialized.");
-
-    this.setupLogin();
-    this.setupLogout();
-    this.checkSession();
-    this.watchAuthentication();
-  },
-
-
-  // GET HTML ELEMENT
-  el(id) {
-    return document.getElementById(id);
-  },
-
-
-  // DISPLAY MESSAGE
-  showMessage(message, type = "info") {
-    const element = this.el("message");
-
-    if (!element) {
-      console.log(message);
-      return;
-    }
-
-    element.textContent = message;
-    element.className = "message " + type;
-  },
-
-
-  // SHOW DASHBOARD
-  showDashboard(user) {
-    const login = this.el("loginSection");
-    const dashboard = this.el("dashboardSection");
-    const adminEmail = this.el("adminEmail");
-
-    if (login) {
-      login.classList.add("hidden");
-    }
-
-    if (dashboard) {
-      dashboard.classList.remove("hidden");
-    }
-
-    if (adminEmail) {
-      adminEmail.textContent = user.email || "";
-    }
-
-    console.log("Admin signed in successfully.");
-  },
-
-
-  // SHOW LOGIN
-  showLogin() {
-    const login = this.el("loginSection");
-    const dashboard = this.el("dashboardSection");
-
-    if (dashboard) {
-      dashboard.classList.add("hidden");
-    }
-
-    if (login) {
-      login.classList.remove("hidden");
-    }
-
-    const password = this.el("password");
-
-    if (password) {
-      password.value = "";
-    }
-  },
-
-
-  // =========================================
-  // LOGIN
-  // =========================================
-
-  setupLogin() {
-    const form = this.el("loginForm");
-
-    if (!form) {
-      console.error("Login form was not found.");
-      return;
-    }
-
-    form.addEventListener("submit", async (event) => {
-
-      event.preventDefault();
-
-      const email = this.el("email")?.value.trim();
-      const password = this.el("password")?.value;
-      const button = this.el("loginButton");
-
-      if (!email || !password) {
-        this.showMessage(
-          "Please enter your email and password.",
-          "error"
-        );
-        return;
-      }
-
-      if (button) {
-        button.disabled = true;
-        button.textContent = "Signing in...";
-      }
-
-      this.showMessage("Connecting securely...", "info");
-
-      try {
-
-        const { data, error } =
-          await db.auth.signInWithPassword({
-            email: email,
-            password: password
-          });
-
-        if (error) {
-          throw error;
-        }
-
-        if (!data.user) {
-          throw new Error("No authenticated user was returned.");
-        }
-
-        this.showMessage(
-          "Welcome to DocuSafe!",
-          "success"
-        );
-
-        this.showDashboard(data.user);
-
-      } catch (error) {
-
-        console.error("DOCUSAFE LOGIN ERROR:", error);
-
-        this.showMessage(
-          "Login error: " + error.message,
-          "error"
-        );
-
-      } finally {
-
-        if (button) {
-          button.disabled = false;
-          button.textContent = "Sign in to DocuSafe";
-        }
-
-      }
-
-    });
-  },
-
-
-  // =========================================
-  // LOGOUT
-  // =========================================
-
-  setupLogout() {
-
-    const button = this.el("logoutButton");
-
-    if (!button) return;
-
-    button.addEventListener("click", async () => {
-
-      button.disabled = true;
-      button.textContent = "Signing out...";
-
-      try {
-
-        const { error } = await db.auth.signOut();
-
-        if (error) {
-          throw error;
-        }
-
-        this.showLogin();
-
-      } catch (error) {
-
-        console.error("DOCUSAFE LOGOUT ERROR:", error);
-
-        alert("Logout error: " + error.message);
-
-      } finally {
-
-        button.disabled = false;
-        button.textContent = "Sign out";
-
-      }
-
-    });
-
-  },
-
-
-  // =========================================
-  // CHECK EXISTING SESSION
-  // =========================================
-
-  async checkSession() {
-
-    try {
-
-      const { data, error } =
-        await db.auth.getSession();
-
-      if (error) {
-        throw error;
-      }
-
-      if (data.session) {
-        this.showDashboard(data.session.user);
-      } else {
-        this.showLogin();
-      }
-
-    } catch (error) {
-
-      console.error("SESSION ERROR:", error);
-
-      this.showLogin();
-
-    }
-
-  },
-
-
-  // =========================================
-  // AUTHENTICATION EVENTS
-  // =========================================
-
-  watchAuthentication() {
-
-    db.auth.onAuthStateChange((event, session) => {
-
-      if (event === "SIGNED_IN" && session) {
-        this.showDashboard(session.user);
-      }
-
-      if (event === "SIGNED_OUT") {
-        this.showLogin();
-      }
-
-    });
-
-  }
-
-};
-
-
-// =========================================
-// START APPLICATION
-// =========================================
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  if (
-    !SUPABASE_PUBLISHABLE_KEY ||
-    SUPABASE_PUBLISHABLE_KEY ===
-    "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
-  ) {
-
-    alert(
-      "DocuSafe setup required: Add your Supabase Publishable key in app.js."
-    );
-
-    return;
-  }
-
-  DocuSafe.init();
-
 });
